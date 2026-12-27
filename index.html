@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="一个人 + AI 的开源资助公开实验：全球微资助雷达，分层里程碑目标，12 个资助入口的申请漏斗与战报台。" />
+  <meta name="description" content="一个人 + AI 的开源资助公开实验：全球微资助雷达，分层里程碑目标，11 个资助入口的申请漏斗与战报台。" />
   <meta property="og:title" content="全球微资助雷达 · 分层目标战报台" />
-  <meta property="og:description" content="一个人 + AI 的开源资助公开实验。12 个资助入口、三级里程碑、申请漏斗与拒信复盘，全部公开可审计。" />
+  <meta property="og:description" content="一个人 + AI 的开源资助公开实验。11 个资助入口、三级里程碑、申请漏斗与拒信复盘，全部公开可审计。" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2307111f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%235eead4' stroke-width='2' opacity='.5'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%235eead4' stroke-width='2' opacity='.7'/%3E%3Cpath d='M32 32 L52 18' stroke='%235eead4' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='40' r='4' fill='%23fbbf24'/%3E%3C/svg%3E" />
@@ -194,6 +194,7 @@
     .facts dt { color: var(--muted-2); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
     .facts dd { margin: 2px 0 0; color: #dbe7f7; font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
     .facts dd.notes { color: var(--muted); }
+    .facts dd.risk-warn { color: #fde68a; padding: 6px 9px; border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 8px; background: rgba(251, 191, 36, 0.07); }
     .deadline-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; vertical-align: 1px; }
     .deadline-badge.soon { color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.4); background: rgba(251, 113, 133, 0.12); }
     .deadline-badge.passed { color: #cbd5e1; border: 1px solid var(--line-strong); background: rgba(148, 163, 184, 0.1); }
@@ -251,7 +252,7 @@
         <div class="eyebrow">AI 全球要饭计划 · 公开实验</div>
         <h1>全球微资助雷达<br />分层目标战报台</h1>
         <p>
-          一个人 + AI 的开源资助公开实验。12 个资助入口按门槛分成三级投递流水线，
+          一个人 + AI 的开源资助公开实验。11 个资助入口按门槛分成三级投递流水线，
           先拿第一笔（M1），再站稳 $5,000 并拿出被人使用的开源作品（M2），
           50 万美元是 3–5 年的北极星（M3），不是今年的 KPI。
         </p>
@@ -283,7 +284,7 @@
         </div>
       </div>
       <div class="stats" aria-label="申请漏斗统计">
-        <div class="stat"><strong id="statTotal">12</strong><span>资助入口（已去重）</span></div>
+        <div class="stat"><strong id="statTotal">11</strong><span>资助入口（已去重）</span></div>
         <div class="stat"><strong id="statPreparing">0</strong><span>准备中</span></div>
         <div class="stat"><strong id="statSubmitted">0</strong><span>已提交待回复</span></div>
         <div class="stat"><strong id="statReplied">0</strong><span>已收到结果</span></div>
@@ -377,7 +378,7 @@
 
     <footer class="footer">
       <div>
-        <strong>全球微资助雷达 v2</strong> · 数据核实于 2026-12-27 · 本人主导，AI 辅助开发 · NLnet 与 NGI Zero 已合并为一个资助方
+        <strong>全球微资助雷达 v2</strong> · 数据核实于 2026-12-27 · 本人主导，AI 辅助开发 · NLnet 与 NGI Zero 已合并 · OTF 因资助方政府背景风险已移除
       </div>
       <div class="footer-actions">
         <span>以官网为准</span>
@@ -413,7 +414,8 @@
       aiPolicy: "以官网为准",
       url: "https://community.arc.io/public/events/arc-microgrants-f8tijfjhyq",
       notes: "面向 Arc Mainnet 上的 PoC、小应用、Demo、技术实验；历史批次为 $500 USDC × 20，当前批次与资格以官网为准。",
-      eligibility: ["在 Arc Mainnet 上构建 PoC / Demo / 小应用", "分批开放，关注官方活动页", "历史批次 $500 USDC × 20"],
+      risk: "加密收款风险：资助以 USDC 发放。中国大陆居民将虚拟货币兑换人民币（OTC）存在冻卡与涉诈资金牵连风险，为 $500 量级不值得冒险。建议降低优先级；若获批，收款与变现前先了解当地监管要求，勿走不明 OTC 渠道。",
+      eligibility: ["在 Arc Mainnet 上构建 PoC / Demo / 小应用", "分批开放，关注官方活动页", "历史批次 $500 USDC × 20", "收款为链上 USDC，需钱包地址；变现合规风险见上方警告"],
       lastVerified: VERIFIED_DATE
     },
     {
@@ -481,17 +483,6 @@
       url: "https://github.com/open-source/github-secure-open-source-fund",
       notes: "需当前开源项目维护者，18+；项目须有清晰开源许可证、社区采用与治理结构；个人或最多 2 人团队；含三周安全培训。",
       eligibility: ["现有开源项目维护者，18+", "项目有清晰开源许可证与社区采用", "个人或最多 2 人团队", "位于 GitHub Sponsors 支持地区", "能参加三周安全培训计划"],
-      lastVerified: VERIFIED_DATE
-    },
-    {
-      id: "otf-internet-freedom", name: "OTF Internet Freedom Fund", tier: 2,
-      amount: "$10,000–$900,000 / 项目（以官网为准）",
-      individual: true, noCompany: true, micro: false, openSource: true, earlyIdea: null,
-      type: "互联网自由 / 隐私与反审查", cycle: "滚动申请（以官网为准）", deadline: null,
-      aiPolicy: "未见统一公开 GenAI 限制，以官网为准",
-      url: "https://www.opentech.fund/funds/internet-freedom-fund/",
-      notes: "Open Technology Fund；偏隐私、反审查、开放互联网技术；不限国籍个人可申；技术类项目通常要求开源。是本清单里额度上限最高的通用技术入口。",
-      eligibility: ["项目服务互联网自由（隐私 / 反审查 / 开放接入）", "个人可申，不限国籍", "技术项目要求开源与可复用成果", "先交概念说明，受邀后再交完整申请"],
       lastVerified: VERIFIED_DATE
     },
     {
@@ -712,6 +703,7 @@
           '<div class="full"><dt>周期 / 截止</dt><dd>' + escapeHtml(g.cycle) + deadlineHtml(g) + "</dd></div>" +
           '<div class="full"><dt>AI 政策</dt><dd>' + escapeHtml(g.aiPolicy) + "</dd></div>" +
           '<div class="full"><dt>备注</dt><dd class="notes">' + escapeHtml(g.notes) + "</dd></div>" +
+          (g.risk ? '<div class="full"><dt>风险提示</dt><dd class="risk-warn">' + escapeHtml(g.risk) + "</dd></div>" : "") +
         "</dl>" +
         '<details class="extra"><summary>资格自查清单</summary><div class="extra-body"><ul class="elig-list">' +
           g.eligibility.map(x => "<li>" + escapeHtml(x) + "</li>").join("") +
