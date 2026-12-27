@@ -129,6 +129,15 @@
     .oss-toggle { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
     .oss-toggle input { accent-color: var(--green); width: 15px; height: 15px; }
 
+    /* ---------- Project focus ---------- */
+    .project-focus { padding: 16px 20px; margin-bottom: 16px; border-color: rgba(94, 234, 212, 0.3); }
+    .pf-kicker { color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+    .project-focus h2 { margin: 6px 0 6px; font-size: 22px; letter-spacing: -0.02em; }
+    .project-focus p { margin: 0 0 10px; color: var(--muted); font-size: 13.5px; }
+    .pf-plan { margin: 0; padding-left: 18px; color: #dbe7f7; font-size: 12.5px; }
+    .pf-plan li { margin: 4px 0; }
+    .pf-plan strong { color: var(--cyan); }
+
     /* ---------- Notices ---------- */
     .notice { margin: 0 0 16px; padding: 11px 14px; border: 1px solid rgba(251, 191, 36, 0.22); border-radius: 12px; color: #fde68a; background: rgba(251, 191, 36, 0.07); font-size: 13px; }
     .notice.ai-rule { border-color: rgba(167, 139, 250, 0.3); color: #ddd6fe; background: rgba(167, 139, 250, 0.07); }
@@ -315,6 +324,20 @@
         <p>需要多年、多轮资助与持续扩充入口。单轮首笔上限合计远小于 50 万，勿把它当年度目标。</p>
         <div class="m-sub"><span id="m3Sub">$0 / $500,000</span></div>
       </div>
+    </section>
+
+    <section class="panel project-focus" aria-label="当前主攻项目">
+      <div class="pf-kicker">当前主攻项目 · 2026-12-27 立项</div>
+      <h2>dep-vitals</h2>
+      <p>
+        零依赖的 npm 依赖供应链体检 CLI：许可证风险、维护状态、仿冒包（typosquat）检测，导出 CycloneDX 1.5 SBOM。
+        纯本地运行、无遥测，对齐欧盟《网络弹性法案》(CRA) 的 SBOM 合规需求。
+      </p>
+      <ul class="pf-plan">
+        <li><strong>M0 骨架已完成</strong>：可运行 CLI + 7 项单元测试（离线/联网模式均已验证），仓库即将公开</li>
+        <li><strong>FUTO 微资助</strong>：2027 年 2 月中旬邮件投递（T1，$1k–$5k）</li>
+        <li><strong>NLnet CodeSupply</strong>：本人手写英文提案，投 2027-03-03 12:00 CET 轮；资助范围为新增开发，遵守 GenAI Policy v2.0，欧洲维度以 CRA 合规叙事 + 欧洲合作者构建</li>
+      </ul>
     </section>
 
     <p class="notice ai-rule">
@@ -534,7 +557,16 @@
   const DEFAULT_STATE = {
     version: 2,
     hasOssWork: false,
-    items: { nlnet: { status: "submitted", awardedUsd: 0, submittedDate: "", log: "" } }
+    items: {
+      nlnet: {
+        status: "submitted", awardedUsd: 0, submittedDate: "",
+        log: "主攻项目 dep-vitals（npm 供应链体检 CLI，零依赖 + CycloneDX SBOM）。CodeSupply 2027-03-03 轮计划：本人手写英文提案，预算 €5k–€10k 按里程碑拆分；范围为资助后新增开发（PyPI 支持 / 安装脚本风险 / provenance 验证），遵守 GenAI Policy v2.0；欧洲维度 = CRA 合规叙事 + 欧洲合作者。"
+      },
+      "futo-grants": {
+        status: "preparing", awardedUsd: 0, submittedDate: "",
+        log: "主攻项目 dep-vitals。计划 2027-02 中旬邮件 grantapps@futo.org 投递微资助（$1k–$5k，用途：PyPI 支持或安全审计）；材料：README + 真实用户数据 + 三个月路线图，突出用户自由 / 本地运行 / 零依赖。"
+      }
+    }
   };
 
   /* ============ 2. 状态与工具 ============ */
