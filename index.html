@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="AI 全球要饭计划：全球微资助雷达与 50 万美元战报台" />
-  <title>全球微资助雷达 · 50万美元战报台</title>
+  <meta name="description" content="一个人 + AI 的开源资助公开实验：全球微资助雷达，分层里程碑目标，12 个资助入口的申请漏斗与战报台。" />
+  <meta property="og:title" content="全球微资助雷达 · 分层目标战报台" />
+  <meta property="og:description" content="一个人 + AI 的开源资助公开实验。12 个资助入口、三级里程碑、申请漏斗与拒信复盘，全部公开可审计。" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2307111f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%235eead4' stroke-width='2' opacity='.5'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%235eead4' stroke-width='2' opacity='.7'/%3E%3Cpath d='M32 32 L52 18' stroke='%235eead4' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='40' r='4' fill='%23fbbf24'/%3E%3C/svg%3E" />
+  <title>全球微资助雷达 · 分层目标战报台</title>
   <style>
     :root {
       --bg: #07111f;
@@ -25,15 +30,8 @@
       --radius: 18px;
       --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -47,7 +45,6 @@
         var(--bg);
       overflow-x: hidden;
     }
-
     body::before {
       content: "";
       position: fixed;
@@ -60,31 +57,11 @@
       mask-image: linear-gradient(to bottom, black, transparent 85%);
       z-index: 0;
     }
-
-    ::selection {
-      background: rgba(94, 234, 212, 0.28);
-      color: #fff;
-    }
-
-    a {
-      color: var(--cyan);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    button,
-    input,
-    select {
-      font: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
+    ::selection { background: rgba(94, 234, 212, 0.28); color: #fff; }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
     .page {
       position: relative;
       z-index: 1;
@@ -94,682 +71,176 @@
     }
 
     /* ---------- Hero ---------- */
-
-    .hero {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--cyan);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--cyan);
-      box-shadow: 0 0 14px var(--cyan);
-    }
-
+    .hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--cyan); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 14px var(--cyan); }
     .hero h1 {
-      margin: 10px 0 8px;
-      max-width: 850px;
-      font-size: clamp(2rem, 5vw, 3.45rem);
-      line-height: 1.08;
-      letter-spacing: -0.035em;
+      margin: 10px 0 8px; max-width: 850px;
+      font-size: clamp(2rem, 5vw, 3.45rem); line-height: 1.08; letter-spacing: -0.035em;
       background: linear-gradient(120deg, #ffffff 0%, #c7e7ff 45%, #6ee7d8 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-
-    .hero p {
-      max-width: 720px;
-      margin: 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
+    .hero p { max-width: 720px; margin: 0; color: var(--muted); font-size: 15px; }
+    .hero-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 42px;
-      padding: 9px 16px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: var(--text);
-      background: rgba(15, 23, 42, 0.55);
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 42px; padding: 9px 16px;
+      border: 1px solid var(--line); border-radius: 12px;
+      color: var(--text); background: rgba(15, 23, 42, 0.55);
       transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: rgba(94, 234, 212, 0.55);
-      background: rgba(15, 23, 42, 0.85);
-      text-decoration: none;
-    }
-
+    .btn:hover { transform: translateY(-1px); border-color: rgba(94, 234, 212, 0.55); background: rgba(15, 23, 42, 0.85); text-decoration: none; }
     .btn-primary {
       border-color: rgba(94, 234, 212, 0.38);
       background: linear-gradient(135deg, rgba(20, 184, 166, 0.24), rgba(37, 99, 235, 0.25));
-      box-shadow: 0 10px 30px rgba(20, 184, 166, 0.12);
-      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(20, 184, 166, 0.12); font-weight: 700;
     }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .storage-hint { display: inline-flex; align-items: center; gap: 6px; color: var(--muted-2); font-size: 12px; white-space: nowrap; }
+    .storage-hint::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 
-    .storage-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: var(--muted-2);
-      font-size: 12px;
-      white-space: nowrap;
-    }
+    /* ---------- Panels & dashboard ---------- */
+    .panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); box-shadow: var(--shadow); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+    .dashboard { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.65fr); gap: 16px; margin-bottom: 16px; }
+    .progress-card { padding: 22px 24px 20px; }
+    .progress-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+    .progress-title { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }
+    .progress-percent { color: var(--cyan); font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
+    .progress-track { position: relative; height: 16px; overflow: hidden; border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 999px; background: rgba(2, 6, 23, 0.58); }
+    .progress-fill { width: 0%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet)); box-shadow: 0 0 22px rgba(94, 234, 212, 0.45); transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .progress-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 12px; color: var(--muted); font-size: 13px; }
+    .progress-meta strong { color: var(--text); }
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .stat { min-height: 78px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 15px; background: var(--panel-2); }
+    .stat strong { display: block; color: #fff; font-size: 23px; line-height: 1.1; letter-spacing: -0.03em; }
+    .stat span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
 
-    .storage-hint::before {
-      content: "";
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--green);
-    }
+    /* ---------- Milestones ---------- */
+    .milestones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 16px; margin-bottom: 16px; }
+    .milestone { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); }
+    .milestone.done { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.07); }
+    .milestone .m-kicker { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted-2); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; }
+    .milestone.done .m-kicker { color: var(--green); }
+    .milestone h3 { margin: 6px 0 4px; font-size: 16px; letter-spacing: -0.01em; }
+    .milestone p { margin: 0; color: var(--muted); font-size: 12.5px; }
+    .m-check { font-size: 13px; }
+    .m-sub { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+    .m-sub .ok { color: var(--green); }
+    .oss-toggle { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
+    .oss-toggle input { accent-color: var(--green); width: 15px; height: 15px; }
 
-    /* ---------- Dashboard ---------- */
-
-    .dashboard {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.65fr);
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .panel {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--panel);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-
-    .progress-card {
-      padding: 22px 24px 20px;
-    }
-
-    .progress-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 14px;
-    }
-
-    .progress-title {
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-    }
-
-    .progress-percent {
-      color: var(--cyan);
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-    }
-
-    .progress-track {
-      position: relative;
-      height: 16px;
-      overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 999px;
-      background: rgba(2, 6, 23, 0.58);
-    }
-
-    .progress-fill {
-      width: 0%;
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, var(--cyan), var(--blue), var(--violet));
-      box-shadow: 0 0 22px rgba(94, 234, 212, 0.45);
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .progress-meta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px 16px;
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .progress-meta strong {
-      color: var(--text);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .stat {
-      min-height: 90px;
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      background: var(--panel-2);
-    }
-
-    .stat strong {
-      display: block;
-      color: #fff;
-      font-size: 25px;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-    }
-
-    .stat span {
-      display: block;
-      margin-top: 7px;
-      color: var(--muted);
-      font-size: 12px;
-    }
+    /* ---------- Notices ---------- */
+    .notice { margin: 0 0 16px; padding: 11px 14px; border: 1px solid rgba(251, 191, 36, 0.22); border-radius: 12px; color: #fde68a; background: rgba(251, 191, 36, 0.07); font-size: 13px; }
+    .notice.ai-rule { border-color: rgba(167, 139, 250, 0.3); color: #ddd6fe; background: rgba(167, 139, 250, 0.07); }
+    .notice strong { color: inherit; }
 
     /* ---------- Toolbar ---------- */
-
-    .toolbar {
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .toolbar-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1 1 250px;
-      min-width: 220px;
-    }
-
-    .search-box::before {
-      content: "⌕";
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-52%);
-      color: var(--muted-2);
-      font-size: 20px;
-      line-height: 1;
-      pointer-events: none;
-    }
-
-    .search-input,
-    .status-filter {
-      width: 100%;
-      min-height: 42px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      color: var(--text);
-      background: rgba(2, 6, 23, 0.48);
-      outline: none;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .search-input {
-      padding: 9px 12px 9px 42px;
-    }
-
-    .status-filter {
-      width: auto;
-      min-width: 170px;
-      padding: 8px 34px 8px 12px;
-    }
-
-    .search-input:focus,
-    .status-filter:focus,
-    .my-select:focus,
-    .amount-input:focus {
-      border-color: rgba(94, 234, 212, 0.72);
-      box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.12);
-    }
-
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .filter-btn {
-      min-height: 36px;
-      padding: 6px 12px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--muted);
-      background: rgba(2, 6, 23, 0.35);
-      font-size: 13px;
-      transition: all 0.18s ease;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--line-strong);
-      color: var(--text);
-    }
-
-    .filter-btn.active {
-      border-color: rgba(94, 234, 212, 0.65);
-      color: #042f2e;
-      background: linear-gradient(135deg, var(--cyan), #7dd3fc);
-      font-weight: 800;
-    }
-
-    .toolbar-note {
-      margin: 12px 0 0;
-      color: var(--muted-2);
-      font-size: 12px;
-    }
+    .toolbar { padding: 16px; margin-bottom: 18px; }
+    .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .search-box { position: relative; flex: 1 1 250px; min-width: 220px; }
+    .search-box::before { content: "⌕"; position: absolute; left: 13px; top: 50%; transform: translateY(-52%); color: var(--muted-2); font-size: 20px; line-height: 1; pointer-events: none; }
+    .search-input, .status-filter { width: 100%; min-height: 42px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); background: rgba(2, 6, 23, 0.48); outline: none; transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+    .search-input { padding: 9px 12px 9px 42px; }
+    .status-filter { width: auto; min-width: 170px; padding: 8px 34px 8px 12px; }
+    .search-input:focus, .status-filter:focus, .my-select:focus, .amount-input:focus, .date-input:focus, .log-area:focus { border-color: rgba(94, 234, 212, 0.72); box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.12); }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .filter-label { color: var(--muted-2); font-size: 11px; font-weight: 700; margin-right: 2px; }
+    .filter-btn { min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(2, 6, 23, 0.35); font-size: 13px; transition: all 0.18s ease; }
+    .filter-btn:hover { border-color: var(--line-strong); color: var(--text); }
+    .filter-btn.active { border-color: rgba(94, 234, 212, 0.65); color: #042f2e; background: linear-gradient(135deg, var(--cyan), #7dd3fc); font-weight: 800; }
+    .filter-btn.tier.active { border-color: rgba(251, 191, 36, 0.65); color: #451a03; background: linear-gradient(135deg, var(--gold), var(--orange)); }
+    .toolbar-note { margin: 12px 0 0; color: var(--muted-2); font-size: 12px; }
 
     /* ---------- Section heading ---------- */
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin: 26px 0 10px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: 22px;
-      letter-spacing: -0.02em;
-    }
-
-    .result-count {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .notice {
-      margin: 0 0 16px;
-      padding: 11px 14px;
-      border: 1px solid rgba(251, 191, 36, 0.22);
-      border-radius: 12px;
-      color: #fde68a;
-      background: rgba(251, 191, 36, 0.07);
-      font-size: 13px;
-    }
+    .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px; margin: 26px 0 10px; }
+    .section-head h2 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+    .result-count { color: var(--muted); font-size: 13px; }
 
     /* ---------- Cards ---------- */
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 16px;
-    }
-
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
     .card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
+      display: flex; flex-direction: column; min-width: 0; padding: 18px;
+      border: 1px solid var(--line); border-radius: var(--radius);
       background: linear-gradient(180deg, rgba(15, 28, 50, 0.9), rgba(9, 18, 34, 0.86));
       box-shadow: 0 10px 34px rgba(0, 0, 0, 0.18);
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(148, 163, 184, 0.32);
-      box-shadow: 0 16px 42px rgba(0, 0, 0, 0.3);
-    }
-
-    .card[data-status="approved"] {
-      border-color: rgba(52, 211, 153, 0.42);
-    }
-
-    .card[data-status="submitted"] {
-      border-color: rgba(96, 165, 250, 0.34);
-    }
-
-    .card[data-status="rejected"] {
-      border-color: rgba(251, 113, 133, 0.28);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .kicker {
-      color: var(--muted-2);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-
-    .card h3 {
-      margin: 5px 0 0;
-      color: #fff;
-      font-size: 19px;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
-    }
-
-    .amount {
-      margin-top: 10px;
-      color: var(--gold);
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .status-badge {
-      flex-shrink: 0;
-      padding: 4px 9px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .status-badge[data-status="not_started"] {
-      color: #cbd5e1;
-      background: rgba(148, 163, 184, 0.08);
-    }
-
-    .status-badge[data-status="preparing"] {
-      color: #fde68a;
-      border-color: rgba(251, 191, 36, 0.3);
-      background: rgba(251, 191, 36, 0.1);
-    }
-
-    .status-badge[data-status="submitted"] {
-      color: #bfdbfe;
-      border-color: rgba(96, 165, 250, 0.35);
-      background: rgba(96, 165, 250, 0.12);
-    }
-
-    .status-badge[data-status="rejected"] {
-      color: #fecdd3;
-      border-color: rgba(251, 113, 133, 0.3);
-      background: rgba(251, 113, 133, 0.1);
-    }
-
-    .status-badge[data-status="approved"] {
-      color: #a7f3d0;
-      border-color: rgba(52, 211, 153, 0.38);
-      background: rgba(52, 211, 153, 0.14);
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin: 14px 0;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      min-height: 25px;
-      padding: 3px 8px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      color: var(--muted);
-      background: rgba(2, 6, 23, 0.32);
-      font-size: 11px;
-      line-height: 1.2;
-    }
-
-    .tag.good {
-      color: #a7f3d0;
-      border-color: rgba(52, 211, 153, 0.24);
-      background: rgba(52, 211, 153, 0.08);
-    }
-
-    .tag.warn {
-      color: #fde68a;
-      border-color: rgba(251, 191, 36, 0.24);
-      background: rgba(251, 191, 36, 0.07);
-    }
-
-    .facts {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px 14px;
-      margin: 0 0 14px;
-      padding: 0;
-    }
-
-    .facts > div {
-      min-width: 0;
-    }
-
-    .facts .full {
-      grid-column: 1 / -1;
-    }
-
-    .facts dt {
-      color: var(--muted-2);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .facts dd {
-      margin: 2px 0 0;
-      color: #dbe7f7;
-      font-size: 12.5px;
-      line-height: 1.55;
-      overflow-wrap: anywhere;
-    }
-
-    .facts dd.notes {
-      color: var(--muted);
-    }
-
-    .my-box {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(120px, 0.62fr);
-      gap: 10px;
-      margin-top: auto;
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: 13px;
-      background: rgba(2, 6, 23, 0.32);
-    }
-
-    .field-label {
-      display: block;
-      margin-bottom: 5px;
-      color: var(--muted-2);
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .my-select,
-    .amount-input {
-      width: 100%;
-      min-height: 36px;
-      border: 1px solid var(--line);
-      border-radius: 9px;
-      color: var(--text);
-      background: rgba(15, 23, 42, 0.86);
-      outline: none;
-    }
-
-    .my-select {
-      padding: 5px 8px;
-      font-size: 12px;
-    }
-
-    .amount-input {
-      padding: 5px 9px;
-      font-size: 12px;
-    }
-
-    .card-foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-      font-size: 12px;
-    }
-
-    .card-foot a {
-      font-weight: 700;
-    }
-
-    .tiny {
-      color: var(--muted-2);
-      font-size: 11px;
-      white-space: nowrap;
-    }
-
-    .empty {
-      padding: 42px 20px;
-      border: 1px dashed var(--line-strong);
-      border-radius: var(--radius);
-      color: var(--muted);
-      text-align: center;
-      background: rgba(15, 23, 42, 0.26);
-    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(148, 163, 184, 0.32); box-shadow: 0 16px 42px rgba(0, 0, 0, 0.3); }
+    .card[data-status="approved"] { border-color: rgba(52, 211, 153, 0.42); }
+    .card[data-status="submitted"] { border-color: rgba(96, 165, 250, 0.34); }
+    .card[data-status="rejected"] { border-color: rgba(251, 113, 133, 0.28); }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .kicker { color: var(--muted-2); font-size: 11px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; }
+    .card h3 { margin: 5px 0 0; color: #fff; font-size: 19px; line-height: 1.25; letter-spacing: -0.02em; }
+    .amount { margin-top: 10px; color: var(--gold); font-size: 14px; font-weight: 800; }
+    .badge-col { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+    .status-badge { padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .status-badge[data-status="not_started"] { color: #cbd5e1; background: rgba(148, 163, 184, 0.08); }
+    .status-badge[data-status="preparing"] { color: #fde68a; border-color: rgba(251, 191, 36, 0.3); background: rgba(251, 191, 36, 0.1); }
+    .status-badge[data-status="submitted"] { color: #bfdbfe; border-color: rgba(96, 165, 250, 0.35); background: rgba(96, 165, 250, 0.12); }
+    .status-badge[data-status="rejected"] { color: #fecdd3; border-color: rgba(251, 113, 133, 0.3); background: rgba(251, 113, 133, 0.1); }
+    .status-badge[data-status="approved"] { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.38); background: rgba(52, 211, 153, 0.14); }
+    .tier-badge { padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; border: 1px solid var(--line); }
+    .tier-badge[data-tier="1"] { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.08); }
+    .tier-badge[data-tier="2"] { color: #fde68a; border-color: rgba(251, 191, 36, 0.3); background: rgba(251, 191, 36, 0.08); }
+    .tier-badge[data-tier="3"] { color: #fecdd3; border-color: rgba(251, 113, 133, 0.3); background: rgba(251, 113, 133, 0.08); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0; }
+    .tag { display: inline-flex; align-items: center; min-height: 25px; padding: 3px 8px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); background: rgba(2, 6, 23, 0.32); font-size: 11px; line-height: 1.2; }
+    .tag.good { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.24); background: rgba(52, 211, 153, 0.08); }
+    .tag.warn { color: #fde68a; border-color: rgba(251, 191, 36, 0.24); background: rgba(251, 191, 36, 0.07); }
+    .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 14px; margin: 0 0 14px; padding: 0; }
+    .facts > div { min-width: 0; }
+    .facts .full { grid-column: 1 / -1; }
+    .facts dt { color: var(--muted-2); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+    .facts dd { margin: 2px 0 0; color: #dbe7f7; font-size: 12.5px; line-height: 1.55; overflow-wrap: anywhere; }
+    .facts dd.notes { color: var(--muted); }
+    .deadline-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; vertical-align: 1px; }
+    .deadline-badge.soon { color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.4); background: rgba(251, 113, 133, 0.12); }
+    .deadline-badge.passed { color: #cbd5e1; border: 1px solid var(--line-strong); background: rgba(148, 163, 184, 0.1); }
+    .deadline-badge.future { color: #bfdbfe; border: 1px solid rgba(96, 165, 250, 0.3); background: rgba(96, 165, 250, 0.08); }
+    .verify-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.1); }
+    details.extra { margin: 0 0 12px; border: 1px solid var(--line); border-radius: 11px; background: rgba(2, 6, 23, 0.28); }
+    details.extra summary { padding: 8px 12px; cursor: pointer; color: var(--muted); font-size: 12px; font-weight: 700; list-style-position: inside; }
+    details.extra summary:hover { color: var(--text); }
+    details.extra .extra-body { padding: 2px 12px 10px; }
+    .elig-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; }
+    .elig-list li { margin: 3px 0; }
+    .my-box { display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 0.62fr); gap: 10px; margin-top: auto; padding: 12px; border: 1px solid var(--line); border-radius: 13px; background: rgba(2, 6, 23, 0.32); }
+    .field-label { display: block; margin-bottom: 5px; color: var(--muted-2); font-size: 11px; font-weight: 700; }
+    .my-select, .amount-input, .date-input { width: 100%; min-height: 36px; border: 1px solid var(--line); border-radius: 9px; color: var(--text); background: rgba(15, 23, 42, 0.86); outline: none; padding: 5px 9px; font-size: 12px; }
+    .date-input { color-scheme: dark; }
+    .log-area { width: 100%; min-height: 64px; resize: vertical; border: 1px solid var(--line); border-radius: 9px; color: var(--text); background: rgba(15, 23, 42, 0.86); outline: none; padding: 7px 9px; font-size: 12px; line-height: 1.5; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; }
+    .card-foot a { font-weight: 700; }
+    .tiny { color: var(--muted-2); font-size: 11px; white-space: nowrap; }
+    .empty { padding: 42px 20px; border: 1px dashed var(--line-strong); border-radius: var(--radius); color: var(--muted); text-align: center; background: rgba(15, 23, 42, 0.26); }
 
     /* ---------- Footer ---------- */
-
-    .footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 36px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      color: var(--muted-2);
-      font-size: 12px;
-    }
-
-    .footer strong {
-      color: var(--muted);
-    }
-
-    .footer-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .link-btn {
-      padding: 0;
-      border: 0;
-      color: var(--muted);
-      background: transparent;
-      font-size: 12px;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .link-btn:hover {
-      color: var(--red);
-    }
-
-    [hidden] {
-      display: none !important;
-    }
+    .footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted-2); font-size: 12px; }
+    .footer strong { color: var(--muted); }
+    .footer-actions { display: flex; align-items: center; gap: 10px; }
+    .link-btn { padding: 0; border: 0; color: var(--muted); background: transparent; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+    .link-btn:hover { color: var(--red); }
+    [hidden] { display: none !important; }
 
     @media (max-width: 820px) {
-      .hero {
-        flex-direction: column;
-      }
-
-      .hero-actions {
-        align-items: flex-start;
-        flex-direction: row;
-        flex-wrap: wrap;
-      }
-
-      .dashboard {
-        grid-template-columns: 1fr;
-      }
+      .hero { flex-direction: column; }
+      .hero-actions { align-items: flex-start; }
+      .btn-row { justify-content: flex-start; }
+      .dashboard { grid-template-columns: 1fr; }
+      .milestones { grid-template-columns: 1fr; }
     }
-
     @media (max-width: 540px) {
-      .page {
-        width: min(100% - 20px, 1180px);
-        padding-top: 22px;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .stats {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .my-box {
-        grid-template-columns: 1fr;
-      }
-
-      .facts {
-        grid-template-columns: 1fr;
-      }
-
-      .facts .full {
-        grid-column: auto;
-      }
-
-      .status-filter {
-        width: 100%;
-      }
+      .page { width: min(100% - 20px, 1180px); padding-top: 22px; }
+      .cards { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .my-box { grid-template-columns: 1fr; }
+      .facts { grid-template-columns: 1fr; }
+      .facts .full { grid-column: auto; }
+      .status-filter { width: 100%; }
     }
-
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-      }
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
@@ -777,78 +248,85 @@
   <main class="page">
     <header class="hero">
       <div>
-        <div class="eyebrow">AI 全球要饭计划</div>
-        <h1>全球微资助雷达<br />50万美元战报台</h1>
+        <div class="eyebrow">AI 全球要饭计划 · 公开实验</div>
+        <h1>全球微资助雷达<br />分层目标战报台</h1>
         <p>
-          一个人，加上 AI，向全球申请资助。这里整理可尝试的微资助、开源基金与早期项目入口，
-          记录每一条申请状态，盯住 50 万美元目标。
+          一个人 + AI 的开源资助公开实验。12 个资助入口按门槛分成三级投递流水线，
+          先拿第一笔（M1），再站稳 $5,000 并拿出被人使用的开源作品（M2），
+          50 万美元是 3–5 年的北极星（M3），不是今年的 KPI。
         </p>
       </div>
-
       <div class="hero-actions">
-        <button class="btn btn-primary" id="exportMd" type="button">导出 Markdown 战报</button>
-        <span class="storage-hint" id="storageHint">状态自动保存在本机浏览器</span>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="exportMd" type="button">导出 Markdown 战报</button>
+          <button class="btn" id="exportJson" type="button">备份 JSON</button>
+          <button class="btn" id="importJson" type="button">导入 JSON</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden />
+        </div>
+        <span class="storage-hint" id="storageHint">状态自动保存在本机浏览器 · 换设备请先备份 JSON</span>
       </div>
     </header>
 
-    <section class="dashboard" aria-label="目标进度与统计">
+    <section class="dashboard" aria-label="目标进度与申请漏斗">
       <div class="panel progress-card">
         <div class="progress-top">
-          <span class="progress-title">50 万美元进度</span>
+          <span class="progress-title">M3 北极星 · $500,000（3–5 年）</span>
           <span class="progress-percent" id="progressPercent">0%</span>
         </div>
-
-        <div
-          class="progress-track"
-          role="progressbar"
-          aria-label="50万美元资助目标进度"
-          aria-valuemin="0"
-          aria-valuemax="500000"
-          aria-valuenow="0"
-          id="progressTrack"
-        >
+        <div class="progress-track" role="progressbar" aria-label="50万美元资助目标进度" aria-valuemin="0" aria-valuemax="500000" aria-valuenow="0" id="progressTrack">
           <div class="progress-fill" id="progressFill"></div>
         </div>
-
         <div class="progress-meta">
           <span>已获批：<strong id="awardedText">$0</strong></span>
-          <span>目标：<strong>$500,000 USD</strong></span>
+          <span>回复率：<strong id="replyRate">—</strong>（收到结果 / 曾提交）</span>
+          <span>当前阶段：<strong id="stageText">M1 · 拿下第一笔</strong></span>
         </div>
       </div>
-
-      <div class="stats" aria-label="申请统计">
-        <div class="stat">
-          <strong id="statTotal">7</strong>
-          <span>资助入口</span>
-        </div>
-        <div class="stat">
-          <strong id="statPreparing">0</strong>
-          <span>准备中</span>
-        </div>
-        <div class="stat">
-          <strong id="statSubmitted">1</strong>
-          <span>已递交 / 已审</span>
-        </div>
-        <div class="stat">
-          <strong id="statApproved">0</strong>
-          <span>已获批</span>
-        </div>
+      <div class="stats" aria-label="申请漏斗统计">
+        <div class="stat"><strong id="statTotal">12</strong><span>资助入口（已去重）</span></div>
+        <div class="stat"><strong id="statPreparing">0</strong><span>准备中</span></div>
+        <div class="stat"><strong id="statSubmitted">0</strong><span>已提交待回复</span></div>
+        <div class="stat"><strong id="statReplied">0</strong><span>已收到结果</span></div>
+        <div class="stat"><strong id="statRejected">0</strong><span>被拒（含复盘）</span></div>
+        <div class="stat"><strong id="statApproved">0</strong><span>已获批</span></div>
       </div>
     </section>
+
+    <section class="panel milestones" aria-label="分层里程碑">
+      <div class="milestone" id="m1Card">
+        <div class="m-kicker"><span>M1 · 1–3 个月</span><span class="m-check" id="m1Check">未达成</span></div>
+        <h3>拿下第一笔资助</h3>
+        <p>任意金额、任意入口。验证「申请能跑通」，收集第一批回复与拒信。</p>
+        <div class="m-sub"><span id="m1Sub">已获批 0 笔</span></div>
+      </div>
+      <div class="milestone" id="m2Card">
+        <div class="m-kicker"><span>M2 · 6–12 个月</span><span class="m-check" id="m2Check">未达成</span></div>
+        <h3>站稳 $5,000 + 有作品</h3>
+        <p>累计获批 ≥ $5,000，且有一个被人使用的开源作品——它是解锁大额基金的钥匙。</p>
+        <div class="m-sub">
+          <span id="m2SubMoney">累计 $0 / $5,000</span>
+          <label class="oss-toggle"><input type="checkbox" id="ossWork" /> <span>我已有被人使用的开源作品</span></label>
+        </div>
+      </div>
+      <div class="milestone" id="m3Card">
+        <div class="m-kicker"><span>M3 · 3–5 年</span><span class="m-check" id="m3Check">未达成</span></div>
+        <h3>$500,000 北极星</h3>
+        <p>需要多年、多轮资助与持续扩充入口。单轮首笔上限合计远小于 50 万，勿把它当年度目标。</p>
+        <div class="m-sub"><span id="m3Sub">$0 / $500,000</span></div>
+      </div>
+    </section>
+
+    <p class="notice ai-rule">
+      <strong>AI 使用红线：</strong>AI 用于检索、基金匹配、翻译、模拟评审、材料清单与进度跟踪；
+      <strong>提案正文一律本人撰写</strong>。NLnet 系（含 NGI Zero）执行 GenAI Policy v2.0：禁止用生成式 AI 写提案，开发中仅限只读使用，任何 GenAI 使用须披露。其他基金以各自条款为准。
+    </p>
 
     <section class="panel toolbar" aria-label="筛选与搜索">
       <div class="toolbar-row">
         <div class="search-box">
           <label for="searchInput" class="field-label">搜索</label>
-          <input
-            class="search-input"
-            id="searchInput"
-            type="search"
-            placeholder="搜索机构、类型、AI 政策、备注……"
-            autocomplete="off"
-          />
+          <input class="search-input" id="searchInput" type="search" placeholder="搜索机构、类型、AI 政策、资格要求、备注……" autocomplete="off" />
         </div>
-
         <div>
           <label for="statusFilter" class="field-label">我的申请状态</label>
           <select class="status-filter" id="statusFilter">
@@ -860,23 +338,27 @@
             <option value="approved">获批</option>
           </select>
         </div>
-
         <div>
           <span class="field-label">&nbsp;</span>
           <button class="btn" id="resetFilters" type="button">重置筛选</button>
         </div>
       </div>
-
-      <div class="filter-row" id="filterRow" aria-label="快捷筛选">
-        <button class="filter-btn" type="button" data-filter="individual">个人可申</button>
-        <button class="filter-btn" type="button" data-filter="noCompany">无需公司</button>
-        <button class="filter-btn" type="button" data-filter="micro">微资助</button>
-        <button class="filter-btn" type="button" data-filter="openSource">开源</button>
-        <button class="filter-btn" type="button" data-filter="earlyIdea">早期想法</button>
+      <div class="filter-row" id="tierRow" aria-label="投递梯队筛选">
+        <span class="filter-label">投递梯队</span>
+        <button class="filter-btn tier" type="button" data-tier="1" aria-pressed="false">T1 练手 · 现在就能投</button>
+        <button class="filter-btn tier" type="button" data-tier="2" aria-pressed="false">T2 有作品后</button>
+        <button class="filter-btn tier" type="button" data-tier="3" aria-pressed="false">T3 有使用量后</button>
       </div>
-
+      <div class="filter-row" id="filterRow" aria-label="快捷筛选">
+        <span class="filter-label">属性</span>
+        <button class="filter-btn" type="button" data-filter="individual" aria-pressed="false">个人可申</button>
+        <button class="filter-btn" type="button" data-filter="noCompany" aria-pressed="false">无需公司</button>
+        <button class="filter-btn" type="button" data-filter="micro" aria-pressed="false">微资助</button>
+        <button class="filter-btn" type="button" data-filter="openSource" aria-pressed="false">开源</button>
+        <button class="filter-btn" type="button" data-filter="earlyIdea" aria-pressed="false">早期想法</button>
+      </div>
       <p class="toolbar-note">
-        快捷筛选可多选；筛选条件不做持久化。申请状态与获批金额会自动保存在当前浏览器。
+        属性筛选可多选（AND 叠加）；梯队单选。卡片按 T1 → T3 排序：先投低门槛拿反馈，有作品后再打大额。筛选不持久化，申请状态自动保存。
       </p>
     </section>
 
@@ -886,18 +368,16 @@
     </div>
 
     <p class="notice">
-      信息仅供整理和排查入口，不构成申请建议。额度、资格、截止日期与 AI 政策都可能变化，操作前务必以各机构官网为准。
+      信息仅供整理和排查入口，不构成申请建议。每条入口标注「最近核实」日期，超过 30 天未核实会标黄；截止日期临近 7 天标红。额度、资格与 AI 政策以各机构官网为准。
     </p>
 
     <section class="cards" id="cards" aria-label="资助机构列表"></section>
 
-    <div class="empty" id="emptyState" hidden>
-      没有符合条件的资助入口。换一组筛选条件试试。
-    </div>
+    <div class="empty" id="emptyState" hidden>没有符合条件的资助入口。换一组筛选条件试试。</div>
 
     <footer class="footer">
       <div>
-        <strong>全球微资助雷达</strong> · 数据整理于 2026-12-27 · 本人主导，AI 辅助开发
+        <strong>全球微资助雷达 v2</strong> · 数据核实于 2026-12-27 · 本人主导，AI 辅助开发 · NLnet 与 NGI Zero 已合并为一个资助方
       </div>
       <div class="footer-actions">
         <span>以官网为准</span>
@@ -907,663 +387,631 @@
   </main>
 
   <script>
-    /* =========================================================
-       1. 初始数据
-       ========================================================= */
+  "use strict";
 
-    const GRANTS = [
-      {
-        id: "arc-microgrants",
-        name: "Arc Microgrants",
-        amount: "$500 USDC / 项目（历史批次，以官网为准）",
-        individual: true,
-        noCompany: true,
-        micro: true,
-        openSource: null,
-        earlyIdea: true,
-        type: "微资助 / Web3 原型",
-        cycle: "分批 / 以官网为准",
-        aiPolicy: "以官网为准",
-        url: "https://community.arc.io/public/events/arc-microgrants-f8tijfjhyq",
-        notes: "面向 Arc Mainnet 上的 PoC、小应用、Demo、技术实验；历史批次为 $500 USDC × 20，当前批次与资格以官网为准。"
-      },
-      {
-        id: "futo-grants",
-        name: "FUTO Grants",
-        amount: "$1,000–$5,000 微资助；另有 Legendary Grants（以官网为准）",
-        individual: true,
-        noCompany: true,
-        micro: true,
-        openSource: true,
-        earlyIdea: true,
-        type: "开源 / 用户自由软件",
-        cycle: "滚动申请，邮件提交",
-        aiPolicy: "未见到统一公开限制，以官网为准",
-        url: "https://futo.tech/grants/",
-        notes: "邮件 grantapps@futo.org；偏开源、用户控制、反科技垄断；微资助通常 $1k–$5k，Legendary 面向成熟项目。"
-      },
-      {
-        id: "ngi-zero",
-        name: "NGI Zero",
-        amount: "€5,000–€50,000 / 首笔（以官网为准）",
-        individual: true,
-        noCompany: true,
-        micro: false,
-        openSource: true,
-        earlyIdea: true,
-        type: "开源 / 网络基础设施",
-        cycle: "多轮截止，以官网为准",
-        aiPolicy: "沿用 NLnet 生成式 AI 政策：严格；提案须人类撰写，开发中仅限只读使用（无障碍例外需留日志）",
-        url: "https://nlnet.nl/NGI0/",
-        notes: "NLnet 运营的 NGI 基金体系；偏开放互联网、隐私、安全、去中心化等技术开发；欧盟维度要求视具体基金而定。"
-      },
-      {
-        id: "emergent-ventures",
-        name: "Emergent Ventures",
-        amount: "未公开固定额度，按项目核定（以官网为准）",
-        individual: true,
-        noCompany: true,
-        micro: false,
-        openSource: null,
-        earlyIdea: true,
-        type: "个人 / 早期想法 / 通用",
-        cycle: "滚动申请，无固定截止（以官网为准）",
-        aiPolicy: "未明确统一公开政策，以申请表和官网为准",
-        url: "https://www.mercatus.org/emergent-ventures",
-        notes: "Tyler Cowen / Mercatus；偏个人、非传统背景与早期想法；金额不公开；通常需要英文申请。"
-      },
-      {
-        id: "nlnet",
-        name: "NLnet",
-        amount: "€5,000–€50,000 / 首笔（以官网为准）",
-        individual: true,
-        noCompany: true,
-        micro: false,
-        openSource: true,
-        earlyIdea: true,
-        type: "开源 / 技术开发",
-        cycle: "多轮截止；当前下一轮 2027-01-03 12:00 CET（以官网为准）",
-        aiPolicy: "严格：提案须由人类撰写；不得用生成式 AI 写提案；开发中仅限只读使用（无障碍例外需留日志）",
-        url: "https://nlnet.nl/propose/",
-        notes: "偏技术开发，须开放许可；2026-10-20 起执行 GenAI Policy v2.0；欧盟相关基金要求 European dimension。"
-      },
-      {
-        id: "github-secure-oss",
-        name: "GitHub Secure Open Source Fund",
-        amount: "$10,000 / 项目（以官网为准）",
-        individual: true,
-        noCompany: true,
-        micro: false,
-        openSource: true,
-        earlyIdea: false,
-        type: "开源安全 / 维护者资助",
-        cycle: "分批 / 以官网为准",
-        aiPolicy: "未见统一公开 GenAI 限制；以当轮条款为准",
-        url: "https://github.com/open-source/github-secure-open-source-fund",
-        notes: "需当前开源项目维护者，18+；项目须有清晰开源许可证、社区采用与治理结构；个人或最多 2 人团队。"
-      },
-      {
-        id: "floss-fund",
-        name: "FLOSS/fund",
-        amount: "$10,000 起，$25,000 递增，最高 $100,000/年",
-        individual: true,
-        noCompany: true,
-        micro: false,
-        openSource: true,
-        earlyIdea: false,
-        type: "开源 / 现有项目可持续",
-        cycle: "每季度评审（以官网为准）",
-        aiPolicy: "未见明确 GenAI 限制，以官网为准",
-        url: "https://floss.fund/",
-        notes: "Zerodha 发起；偏已广泛使用、有影响力的现有 FOSS 项目；新项目或低使用量项目暂不考虑；需 funding.json、银行账户和税务文件。"
-      }
-    ];
+  /* ============ 1. 数据（核实于 2026-12-27，以官网为准） ============ */
 
-    const STATUS_OPTIONS = [
-      { value: "not_started", label: "未开始" },
-      { value: "preparing", label: "准备中" },
-      { value: "submitted", label: "已提交" },
-      { value: "rejected", label: "被拒" },
-      { value: "approved", label: "获批" }
-    ];
+  const VERIFIED_DATE = "2026-12-27";
 
-    const STATUS_LABEL = {
-      not_started: "未开始",
-      preparing: "准备中",
-      submitted: "已提交",
-      rejected: "被拒",
-      approved: "获批"
-    };
-
-    const GOAL = 500000;
-    const STORAGE_KEY = "global-microgrant-radar-v1";
-
-    /*
-      初始状态：NLnet 已经提交申请。
-      这个状态会写入 localStorage；之后可以在卡片里修改。
-    */
-    const DEFAULT_STATE = {
-      nlnet: { status: "submitted", amountUSD: 0 }
-    };
-
-    /* =========================================================
-       2. 状态与工具函数
-       ========================================================= */
-
-    let appState = loadState();
-    const activeFilters = new Set();
-
-    const els = {
-      exportMd: document.getElementById("exportMd"),
-      storageHint: document.getElementById("storageHint"),
-      progressPercent: document.getElementById("progressPercent"),
-      progressTrack: document.getElementById("progressTrack"),
-      progressFill: document.getElementById("progressFill"),
-      awardedText: document.getElementById("awardedText"),
-      statTotal: document.getElementById("statTotal"),
-      statPreparing: document.getElementById("statPreparing"),
-      statSubmitted: document.getElementById("statSubmitted"),
-      statApproved: document.getElementById("statApproved"),
-      searchInput: document.getElementById("searchInput"),
-      statusFilter: document.getElementById("statusFilter"),
-      resetFilters: document.getElementById("resetFilters"),
-      filterRow: document.getElementById("filterRow"),
-      resultCount: document.getElementById("resultCount"),
-      cards: document.getElementById("cards"),
-      emptyState: document.getElementById("emptyState"),
-      resetData: document.getElementById("resetData")
-    };
-
-    function clone(value) {
-      return JSON.parse(JSON.stringify(value));
+  const GRANTS = [
+    {
+      id: "futo-grants", name: "FUTO Grants", tier: 1,
+      amount: "$1,000–$5,000 微资助；另有 Legendary Grants（以官网为准）",
+      individual: true, noCompany: true, micro: true, openSource: true, earlyIdea: true,
+      type: "开源 / 用户自由软件", cycle: "滚动申请，邮件提交", deadline: null,
+      aiPolicy: "未见统一公开限制，以官网为准",
+      url: "https://futo.tech/grants/",
+      notes: "邮件 grantapps@futo.org；偏开源、用户控制、反科技垄断；微资助通常 $1k–$5k，Legendary 面向成熟项目。",
+      eligibility: ["开源或用户自由向的项目 / 想法", "邮件提交简短提案", "微资助适合小项目；成熟项目走 Legendary"],
+      lastVerified: VERIFIED_DATE
+    },
+    {
+      id: "arc-microgrants", name: "Arc Microgrants", tier: 1,
+      amount: "$500 USDC / 项目（历史批次，以官网为准）",
+      individual: true, noCompany: true, micro: true, openSource: null, earlyIdea: true,
+      type: "微资助 / Web3 原型", cycle: "分批开放，以官网为准", deadline: null,
+      aiPolicy: "以官网为准",
+      url: "https://community.arc.io/public/events/arc-microgrants-f8tijfjhyq",
+      notes: "面向 Arc Mainnet 上的 PoC、小应用、Demo、技术实验；历史批次为 $500 USDC × 20，当前批次与资格以官网为准。",
+      eligibility: ["在 Arc Mainnet 上构建 PoC / Demo / 小应用", "分批开放，关注官方活动页", "历史批次 $500 USDC × 20"],
+      lastVerified: VERIFIED_DATE
+    },
+    {
+      id: "emergent-ventures", name: "Emergent Ventures", tier: 1,
+      amount: "未公开固定额度，按项目核定（以官网为准）",
+      individual: true, noCompany: true, micro: false, openSource: null, earlyIdea: true,
+      type: "个人 / 早期想法 / 通用", cycle: "滚动申请，无固定截止（以官网为准）", deadline: null,
+      aiPolicy: "未明确统一公开政策，以申请表和官网为准",
+      url: "https://www.mercatus.org/emergent-ventures",
+      notes: "Tyler Cowen / Mercatus；偏个人、非传统背景与早期想法；金额不公开；通常需要英文申请。",
+      eligibility: ["个人可申请，欢迎非传统背景", "英文在线申请表，滚动评审", "适合早期想法与有野心的小项目"],
+      lastVerified: VERIFIED_DATE
+    },
+    {
+      id: "gsoc", name: "Google Summer of Code", tier: 1,
+      amount: "津贴按项目规模与地区发放（以官网为准）",
+      individual: true, noCompany: true, micro: false, openSource: true, earlyIdea: false,
+      type: "以工代赈 / 开源实习", cycle: "每年一届，报名窗口集中在春季（以官网为准）", deadline: null,
+      aiPolicy: "以当届条款与各组织要求为准",
+      url: "https://summerofcode.withgoogle.com/",
+      notes: "不是资助而是有偿开源贡献：向参与组织提交提案，暑期完成项目拿津贴；同时积累开源履历，为 T2/T3 铺路。",
+      eligibility: ["18+，符合当届参与资格（以官网为准）", "向参与开源组织提交项目提案", "需要编码能力与暑期持续投入"],
+      lastVerified: VERIFIED_DATE
+    },
+    {
+      id: "lfx-mentorship", name: "LFX Mentorship（Linux 基金会）", tier: 1,
+      amount: "津贴按项目发放（以官网为准）",
+      individual: true, noCompany: true, micro: false, openSource: true, earlyIdea: false,
+      type: "以工代赈 / 开源实习", cycle: "每年多期，滚动报名（以官网为准）", deadline: null,
+      aiPolicy: "以各项目要求为准",
+      url: "https://lfx.linuxfoundation.org/tools/mentorship/",
+      notes: "为 CNCF 等 Linux 基金会项目写代码，按期完成拿津贴；收入与开源履历兼得。",
+      eligibility: ["满足具体项目的技能要求", "通过 LFX 平台申请，项目导师筛选", "需要在期次内持续投入"],
+      lastVerified: VERIFIED_DATE
+    },
+    {
+      id: "gitcoin-grants", name: "Gitcoin Grants（二次方资助）", tier: 2,
+      amount: "取决于社区捐赠 × 匹配池，无固定上限（以官网为准）",
+      individual: true, noCompany: true, micro: false, openSource: true, earlyIdea: false,
+      type: "开源 / 社区二次方资助", cycle: "按轮次开放（以官网为准）", deadline: null,
+      aiPolicy: "以当轮条款为准",
+      url: "https://www.gitcoin.co/",
+      notes: "建项目页，轮次内向社区募集捐赠，按二次方公式获得匹配池放大；适合已有一点社区基础的项目。",
+      eligibility: ["已有开源 / 公共物品项目", "创建项目页并通过轮次审核", "需要社区动员与宣传"],
+      lastVerified: VERIFIED_DATE
+    },
+    {
+      id: "nlnet", name: "NLnet（含 NGI Zero）", tier: 2,
+      amount: "€5,000–€50,000 / 首笔（以官网为准）",
+      individual: true, noCompany: true, micro: false, openSource: true, earlyIdea: true,
+      type: "开源 / 技术开发", cycle: "多轮截止；下一轮 2027-01-03 12:00 CET（以官网为准）",
+      deadline: "2027-01-03T12:00:00+01:00",
+      aiPolicy: "严格：提案须由人类撰写；不得用生成式 AI 写提案；开发中仅限只读使用（无障碍例外需留日志）；GenAI 使用须披露",
+      url: "https://nlnet.nl/propose/",
+      notes: "NGI Zero 是 NLnet 运营的基金体系，此处已合并避免重复计数。当前开放 CodeSupply / Restack 等 call；须开放许可；Restack 要求 European dimension 且基本排除生成式 AI 项目本身。",
+      eligibility: ["技术开发项目，成果须开放许可", "提案由人类撰写，GenAI 使用须披露（Policy v2.0）", "部分 call 要求强欧洲维度（如 Restack / CodeSupply）", "个人可申请，无需公司"],
+      lastVerified: VERIFIED_DATE
+    },
+    {
+      id: "github-secure-oss", name: "GitHub Secure Open Source Fund", tier: 2,
+      amount: "$10,000 / 项目（分期发放，以官网为准）",
+      individual: true, noCompany: true, micro: false, openSource: true, earlyIdea: false,
+      type: "开源安全 / 维护者资助", cycle: "分批开放（以官网为准）", deadline: null,
+      aiPolicy: "未见统一公开 GenAI 限制；以当轮条款为准",
+      url: "https://github.com/open-source/github-secure-open-source-fund",
+      notes: "需当前开源项目维护者，18+；项目须有清晰开源许可证、社区采用与治理结构；个人或最多 2 人团队；含三周安全培训。",
+      eligibility: ["现有开源项目维护者，18+", "项目有清晰开源许可证与社区采用", "个人或最多 2 人团队", "位于 GitHub Sponsors 支持地区", "能参加三周安全培训计划"],
+      lastVerified: VERIFIED_DATE
+    },
+    {
+      id: "otf-internet-freedom", name: "OTF Internet Freedom Fund", tier: 2,
+      amount: "$10,000–$900,000 / 项目（以官网为准）",
+      individual: true, noCompany: true, micro: false, openSource: true, earlyIdea: null,
+      type: "互联网自由 / 隐私与反审查", cycle: "滚动申请（以官网为准）", deadline: null,
+      aiPolicy: "未见统一公开 GenAI 限制，以官网为准",
+      url: "https://www.opentech.fund/funds/internet-freedom-fund/",
+      notes: "Open Technology Fund；偏隐私、反审查、开放互联网技术；不限国籍个人可申；技术类项目通常要求开源。是本清单里额度上限最高的通用技术入口。",
+      eligibility: ["项目服务互联网自由（隐私 / 反审查 / 开放接入）", "个人可申，不限国籍", "技术项目要求开源与可复用成果", "先交概念说明，受邀后再交完整申请"],
+      lastVerified: VERIFIED_DATE
+    },
+    {
+      id: "ethereum-esp", name: "Ethereum ESP（生态支持计划）", tier: 2,
+      amount: "无固定额度，按项目核定（以官网为准）",
+      individual: true, noCompany: true, micro: false, openSource: true, earlyIdea: true,
+      type: "生态基金 / 以太坊公共物品", cycle: "滚动申请（以官网为准）", deadline: null,
+      aiPolicy: "未见统一公开 GenAI 限制，以官网为准",
+      url: "https://esp.ethereum.foundation/",
+      notes: "Ecosystem Support Program；偏以太坊生态的公共物品、研究与工具；产出通常要求开源、免费可用。",
+      eligibility: ["项目对以太坊生态 / 公共物品有益", "产出开源、免费可用", "个人或团队可申，在线提交咨询表"],
+      lastVerified: VERIFIED_DATE
+    },
+    {
+      id: "solana-grants", name: "Solana Foundation Grants", tier: 2,
+      amount: "按项目核定（以官网为准）",
+      individual: true, noCompany: true, micro: false, openSource: true, earlyIdea: true,
+      type: "生态基金 / Web3 开发", cycle: "滚动申请（以官网为准）", deadline: null,
+      aiPolicy: "未见统一公开 GenAI 限制，以官网为准",
+      url: "https://solana.org/grants",
+      notes: "偏 Solana 上的开发者工具、基础设施与生态应用；资助产出通常要求开源（以当轮条款为准）。",
+      eligibility: ["在 Solana 上构建工具 / 基础设施 / 应用", "产出通常要求开源（以当轮条款为准）", "个人或团队可申"],
+      lastVerified: VERIFIED_DATE
+    },
+    {
+      id: "floss-fund", name: "FLOSS/fund", tier: 3,
+      amount: "$10k 起，$25k 递增，最高 $100k/年（以官网为准）",
+      individual: true, noCompany: true, micro: false, openSource: true, earlyIdea: false,
+      type: "开源 / 现有项目可持续", cycle: "每季度评审（以官网为准）", deadline: null,
+      aiPolicy: "未见明确 GenAI 限制，以官网为准",
+      url: "https://floss.fund/",
+      notes: "Zerodha 发起；只支持已广泛使用、有影响力的现有 FOSS 项目；新项目或低使用量项目暂不考虑；需 funding.json、银行账户和税务文件。",
+      eligibility: ["现有、被广泛使用、有影响力的 FOSS 项目", "新项目或低使用量项目暂不考虑", "需要 funding.json 清单", "银行账户与税务文件（可能需数月备齐）"],
+      lastVerified: VERIFIED_DATE
     }
+  ];
 
-    function storageAvailable() {
-      try {
-        const testKey = "__microgrant_radar_test__";
-        localStorage.setItem(testKey, "1");
-        localStorage.removeItem(testKey);
-        return true;
-      } catch (error) {
-        return false;
-      }
+  const STATUS_LABEL = {
+    not_started: "未开始", preparing: "准备中", submitted: "已提交",
+    rejected: "被拒", approved: "获批"
+  };
+  const TIER_LABEL = { 1: "T1 练手", 2: "T2 有作品后", 3: "T3 有使用量后" };
+  const GOAL = 500000;
+  const M2_GOAL = 5000;
+  const STORAGE_KEY = "global-microgrant-radar-v2";
+  const OLD_KEY = "global-microgrant-radar-v1";
+  const ID_SET = new Set(GRANTS.map(g => g.id));
+
+  const DEFAULT_STATE = {
+    version: 2,
+    hasOssWork: false,
+    items: { nlnet: { status: "submitted", awardedUsd: 0, submittedDate: "", log: "" } }
+  };
+
+  /* ============ 2. 状态与工具 ============ */
+
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+  function storageAvailable() {
+    try {
+      const k = "__radar_test__";
+      localStorage.setItem(k, "1"); localStorage.removeItem(k);
+      return true;
+    } catch (e) { return false; }
+  }
+  function todayStr() {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function formatMoney(n) { return "$" + Number(n).toLocaleString("en-US"); }
+
+  function sanitizeItem(raw) {
+    const status = raw && Object.prototype.hasOwnProperty.call(STATUS_LABEL, raw.status) ? raw.status : "not_started";
+    let usd = Number(raw && raw.awardedUsd);
+    if (!Number.isFinite(usd) || usd < 0) usd = 0;
+    usd = Math.floor(usd);
+    const date = raw && typeof raw.submittedDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.submittedDate) ? raw.submittedDate : "";
+    const log = raw && typeof raw.log === "string" ? raw.log.slice(0, 4000) : "";
+    return { status, awardedUsd: usd, submittedDate: date, log };
+  }
+
+  function migrateV1(parsed) {
+    const items = {};
+    for (const [id, raw] of Object.entries(parsed)) {
+      let target = id === "ngi-zero" ? "nlnet" : id;
+      if (!ID_SET.has(target) || !raw || typeof raw !== "object") continue;
+      if (items[target]) continue;
+      items[target] = sanitizeItem({ status: raw.status, awardedUsd: raw.amountUSD });
     }
+    return { version: 2, hasOssWork: false, items };
+  }
 
-    function loadState() {
-      if (!storageAvailable()) return clone(DEFAULT_STATE);
-
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return clone(DEFAULT_STATE);
-
+  function loadState() {
+    if (!storageAvailable()) return clone(DEFAULT_STATE);
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
         const parsed = JSON.parse(raw);
-        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-          return clone(DEFAULT_STATE);
+        if (parsed && parsed.version === 2 && parsed.items && typeof parsed.items === "object") {
+          const items = {};
+          for (const [id, item] of Object.entries(parsed.items)) {
+            if (ID_SET.has(id)) items[id] = sanitizeItem(item);
+          }
+          return { version: 2, hasOssWork: !!parsed.hasOssWork, items };
         }
-        return parsed;
-      } catch (error) {
-        console.warn("读取本地状态失败，使用初始状态。", error);
-        return clone(DEFAULT_STATE);
       }
-    }
+      const old = localStorage.getItem(OLD_KEY);
+      if (old) {
+        const parsedOld = JSON.parse(old);
+        if (parsedOld && typeof parsedOld === "object" && !Array.isArray(parsedOld)) {
+          const migrated = migrateV1(parsedOld);
+          if (!migrated.items.nlnet) migrated.items.nlnet = clone(DEFAULT_STATE.items.nlnet);
+          return migrated;
+        }
+      }
+    } catch (e) { console.warn("读取本地状态失败，使用初始状态。", e); }
+    return clone(DEFAULT_STATE);
+  }
 
-    function saveState() {
-      if (!storageAvailable()) return;
+  let appState = loadState();
+  const activeFilters = new Set();
+  let tierFilter = null;
+
+  function getItem(id) {
+    const raw = appState.items[id];
+    return raw ? raw : { status: "not_started", awardedUsd: 0, submittedDate: "", log: "" };
+  }
+  function setItem(id, patch) {
+    appState.items[id] = Object.assign(getItem(id), patch);
+    saveState();
+  }
+  function saveState() {
+    if (!storageAvailable()) return;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); }
+    catch (e) { console.warn("保存本地状态失败。", e); }
+  }
+  saveState();
+
+  /* ============ 3. 渲染 ============ */
+
+  const els = {
+    cards: document.getElementById("cards"),
+    emptyState: document.getElementById("emptyState"),
+    resultCount: document.getElementById("resultCount"),
+    searchInput: document.getElementById("searchInput"),
+    statusFilter: document.getElementById("statusFilter"),
+    resetFilters: document.getElementById("resetFilters"),
+    filterRow: document.getElementById("filterRow"),
+    tierRow: document.getElementById("tierRow"),
+    progressPercent: document.getElementById("progressPercent"),
+    progressTrack: document.getElementById("progressTrack"),
+    progressFill: document.getElementById("progressFill"),
+    awardedText: document.getElementById("awardedText"),
+    replyRate: document.getElementById("replyRate"),
+    stageText: document.getElementById("stageText"),
+    statTotal: document.getElementById("statTotal"),
+    statPreparing: document.getElementById("statPreparing"),
+    statSubmitted: document.getElementById("statSubmitted"),
+    statReplied: document.getElementById("statReplied"),
+    statRejected: document.getElementById("statRejected"),
+    statApproved: document.getElementById("statApproved"),
+    m1Card: document.getElementById("m1Card"), m1Check: document.getElementById("m1Check"), m1Sub: document.getElementById("m1Sub"),
+    m2Card: document.getElementById("m2Card"), m2Check: document.getElementById("m2Check"), m2SubMoney: document.getElementById("m2SubMoney"),
+    m3Card: document.getElementById("m3Card"), m3Check: document.getElementById("m3Check"), m3Sub: document.getElementById("m3Sub"),
+    ossWork: document.getElementById("ossWork"),
+    exportMd: document.getElementById("exportMd"),
+    exportJson: document.getElementById("exportJson"),
+    importJson: document.getElementById("importJson"),
+    importFile: document.getElementById("importFile"),
+    resetData: document.getElementById("resetData"),
+    storageHint: document.getElementById("storageHint")
+  };
+
+  function tagHtml(g) {
+    const defs = [
+      ["individual", "个人可申"], ["noCompany", "无需公司"], ["micro", "微资助"],
+      ["openSource", "开源"], ["earlyIdea", "早期想法"]
+    ];
+    return defs.map(([key, label]) => {
+      const v = g[key];
+      if (v === true) return '<span class="tag good">' + label + " ✓</span>";
+      if (v === false) return '<span class="tag">' + label + " ✗</span>";
+      return '<span class="tag warn">' + label + " ?</span>";
+    }).join("");
+  }
+
+  function deadlineHtml(g) {
+    if (!g.deadline) return "";
+    const days = Math.ceil((new Date(g.deadline).getTime() - Date.now()) / 86400000);
+    if (days < 0) return '<span class="deadline-badge passed">本轮已过期，等下一轮</span>';
+    if (days <= 7) return '<span class="deadline-badge soon">仅剩 ' + days + " 天</span>";
+    return '<span class="deadline-badge future">余 ' + days + " 天</span>";
+  }
+
+  function verifyHtml(g) {
+    const days = Math.floor((Date.now() - new Date(g.lastVerified + "T00:00:00").getTime()) / 86400000);
+    return days > 30 ? '<span class="verify-badge">超 30 天未核实</span>' : "";
+  }
+
+  function cardHtml(g) {
+    const st = getItem(g.id);
+    return (
+      '<article class="card" data-id="' + g.id + '" data-status="' + st.status + '">' +
+        '<div class="card-top"><div>' +
+          '<div class="kicker">' + escapeHtml(g.type) + "</div>" +
+          "<h3>" + escapeHtml(g.name) + "</h3>" +
+        '</div><div class="badge-col">' +
+          '<span class="status-badge" data-status="' + st.status + '">' + STATUS_LABEL[st.status] + "</span>" +
+          '<span class="tier-badge" data-tier="' + g.tier + '">' + TIER_LABEL[g.tier] + "</span>" +
+        "</div></div>" +
+        '<div class="amount">' + escapeHtml(g.amount) + "</div>" +
+        '<div class="tags">' + tagHtml(g) + "</div>" +
+        '<dl class="facts">' +
+          '<div class="full"><dt>周期 / 截止</dt><dd>' + escapeHtml(g.cycle) + deadlineHtml(g) + "</dd></div>" +
+          '<div class="full"><dt>AI 政策</dt><dd>' + escapeHtml(g.aiPolicy) + "</dd></div>" +
+          '<div class="full"><dt>备注</dt><dd class="notes">' + escapeHtml(g.notes) + "</dd></div>" +
+        "</dl>" +
+        '<details class="extra"><summary>资格自查清单</summary><div class="extra-body"><ul class="elig-list">' +
+          g.eligibility.map(x => "<li>" + escapeHtml(x) + "</li>").join("") +
+        "</ul></div></details>" +
+        '<div class="my-box">' +
+          "<div>" +
+            '<label class="field-label" for="status-' + g.id + '">我的状态</label>' +
+            '<select class="my-select" id="status-' + g.id + '" data-field="status" aria-label="' + escapeHtml(g.name) + ' 申请状态">' +
+              Object.entries(STATUS_LABEL).map(([v, l]) =>
+                '<option value="' + v + '"' + (v === st.status ? " selected" : "") + ">" + l + "</option>").join("") +
+            "</select>" +
+          "</div>" +
+          "<div>" +
+            '<label class="field-label" for="usd-' + g.id + '">获批金额 / USD</label>' +
+            '<input class="amount-input" id="usd-' + g.id + '" data-field="awardedUsd" type="number" min="0" step="1" inputmode="numeric" value="' + st.awardedUsd + '" aria-label="' + escapeHtml(g.name) + ' 获批金额（美元）" />' +
+          "</div>" +
+          "<div>" +
+            '<label class="field-label" for="date-' + g.id + '">提交日期</label>' +
+            '<input class="date-input" id="date-' + g.id + '" data-field="submittedDate" type="date" value="' + st.submittedDate + '" aria-label="' + escapeHtml(g.name) + ' 提交日期" />' +
+          "</div>" +
+        "</div>" +
+        '<details class="extra" style="margin-top:10px"><summary>申请记录 / 拒信复盘</summary><div class="extra-body">' +
+          '<textarea class="log-area" data-field="log" aria-label="' + escapeHtml(g.name) + ' 申请记录与拒信复盘" placeholder="投递版本、回复、拒因、下一步……">' + escapeHtml(st.log) + "</textarea>" +
+        "</div></details>" +
+        '<div class="card-foot">' +
+          '<a href="' + escapeHtml(g.url) + '" target="_blank" rel="noopener noreferrer">官网 / 申请入口 ↗</a>' +
+          '<span class="tiny">核实 ' + escapeHtml(g.lastVerified) + verifyHtml(g) + "</span>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function renderCards() {
+    els.cards.innerHTML = GRANTS.map(cardHtml).join("");
+    applyFilters();
+    updateStats();
+  }
+
+  function updateCard(id) {
+    const card = els.cards.querySelector('.card[data-id="' + id + '"]');
+    if (!card) return;
+    const st = getItem(id);
+    card.dataset.status = st.status;
+    const badge = card.querySelector(".status-badge");
+    badge.dataset.status = st.status;
+    badge.textContent = STATUS_LABEL[st.status];
+  }
+
+  /* ============ 4. 统计与里程碑 ============ */
+
+  function computeStats() {
+    let preparing = 0, submitted = 0, rejected = 0, approved = 0, awarded = 0;
+    for (const g of GRANTS) {
+      const st = getItem(g.id);
+      if (st.status === "preparing") preparing++;
+      else if (st.status === "submitted") submitted++;
+      else if (st.status === "rejected") rejected++;
+      else if (st.status === "approved") { approved++; awarded += st.awardedUsd; }
+    }
+    const everSubmitted = submitted + rejected + approved;
+    const replied = rejected + approved;
+    return { preparing, submitted, rejected, approved, awarded, everSubmitted, replied };
+  }
+
+  function setMilestone(card, check, done) {
+    card.classList.toggle("done", done);
+    check.textContent = done ? "✓ 已达成" : "未达成";
+  }
+
+  function updateStats() {
+    const s = computeStats();
+    els.statTotal.textContent = String(GRANTS.length);
+    els.statPreparing.textContent = String(s.preparing);
+    els.statSubmitted.textContent = String(s.submitted);
+    els.statReplied.textContent = String(s.replied);
+    els.statRejected.textContent = String(s.rejected);
+    els.statApproved.textContent = String(s.approved);
+
+    const percent = Math.min(100, (s.awarded / GOAL) * 100);
+    els.progressPercent.textContent = (percent < 1 && percent > 0 ? percent.toFixed(2) : Math.floor(percent)) + "%";
+    els.progressFill.style.width = percent + "%";
+    els.progressTrack.setAttribute("aria-valuenow", String(s.awarded));
+    els.awardedText.textContent = formatMoney(s.awarded);
+    els.replyRate.textContent = s.everSubmitted ? Math.round((s.replied / s.everSubmitted) * 100) + "%" : "—";
+
+    const m1 = s.approved >= 1;
+    const m2 = s.awarded >= M2_GOAL && appState.hasOssWork;
+    const m3 = s.awarded >= GOAL;
+    setMilestone(els.m1Card, els.m1Check, m1);
+    setMilestone(els.m2Card, els.m2Check, m2);
+    setMilestone(els.m3Card, els.m3Check, m3);
+    els.m1Sub.textContent = "已获批 " + s.approved + " 笔";
+    els.m1Sub.className = m1 ? "ok" : "";
+    els.m2SubMoney.textContent = "累计 " + formatMoney(s.awarded) + " / " + formatMoney(M2_GOAL);
+    els.m2SubMoney.className = s.awarded >= M2_GOAL ? "ok" : "";
+    els.m3Sub.textContent = formatMoney(s.awarded) + " / " + formatMoney(GOAL);
+    els.ossWork.checked = appState.hasOssWork;
+    els.stageText.textContent = m3 ? "北极星已达成" : m2 ? "M3 · 冲刺北极星" : m1 ? "M2 · 站稳 $5,000 + 作品" : "M1 · 拿下第一笔";
+  }
+
+  /* ============ 5. 筛选 ============ */
+
+  function searchText(g) {
+    return [g.name, g.amount, g.type, g.cycle, g.aiPolicy, g.notes, g.eligibility.join(" ")].join(" ").toLowerCase();
+  }
+
+  function applyFilters() {
+    const q = els.searchInput.value.trim().toLowerCase();
+    const status = els.statusFilter.value;
+    let shown = 0;
+    for (const g of GRANTS) {
+      const card = els.cards.querySelector('.card[data-id="' + g.id + '"]');
+      if (!card) continue;
+      let ok = true;
+      if (q && !searchText(g).includes(q)) ok = false;
+      if (ok && status !== "all" && getItem(g.id).status !== status) ok = false;
+      if (ok && tierFilter !== null && g.tier !== tierFilter) ok = false;
+      if (ok) {
+        for (const f of activeFilters) { if (g[f] !== true) { ok = false; break; } }
+      }
+      card.hidden = !ok;
+      if (ok) shown++;
+    }
+    els.resultCount.textContent = "显示 " + shown + " / " + GRANTS.length + " 个入口";
+    els.emptyState.hidden = shown !== 0;
+  }
+
+  els.searchInput.addEventListener("input", applyFilters);
+  els.statusFilter.addEventListener("change", applyFilters);
+  els.filterRow.addEventListener("click", e => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    const f = btn.dataset.filter;
+    if (activeFilters.has(f)) { activeFilters.delete(f); btn.classList.remove("active"); btn.setAttribute("aria-pressed", "false"); }
+    else { activeFilters.add(f); btn.classList.add("active"); btn.setAttribute("aria-pressed", "true"); }
+    applyFilters();
+  });
+  els.tierRow.addEventListener("click", e => {
+    const btn = e.target.closest(".filter-btn");
+    if (!btn) return;
+    const t = Number(btn.dataset.tier);
+    tierFilter = tierFilter === t ? null : t;
+    els.tierRow.querySelectorAll(".filter-btn").forEach(b => {
+      const on = Number(b.dataset.tier) === tierFilter;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+    applyFilters();
+  });
+  els.resetFilters.addEventListener("click", () => {
+    els.searchInput.value = "";
+    els.statusFilter.value = "all";
+    activeFilters.clear();
+    tierFilter = null;
+    document.querySelectorAll(".filter-btn").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
+    applyFilters();
+  });
+
+  /* ============ 6. 卡片交互（不重建 DOM，避免输入失焦） ============ */
+
+  els.cards.addEventListener("change", e => {
+    const field = e.target.dataset.field;
+    if (!field) return;
+    const card = e.target.closest(".card");
+    if (!card) return;
+    const id = card.dataset.id;
+    if (field === "status") {
+      const patch = { status: e.target.value };
+      if (patch.status === "submitted" && !getItem(id).submittedDate) {
+        patch.submittedDate = todayStr();
+        const dateInput = card.querySelector('[data-field="submittedDate"]');
+        if (dateInput) dateInput.value = patch.submittedDate;
+      }
+      setItem(id, patch);
+      updateCard(id);
+      updateStats();
+      applyFilters();
+    } else if (field === "awardedUsd") {
+      let usd = Number(e.target.value);
+      if (!Number.isFinite(usd) || usd < 0) usd = 0;
+      usd = Math.floor(usd);
+      e.target.value = String(usd);
+      setItem(id, { awardedUsd: usd });
+      updateStats();
+    } else if (field === "submittedDate") {
+      setItem(id, { submittedDate: e.target.value });
+    } else if (field === "log") {
+      setItem(id, { log: e.target.value.slice(0, 4000) });
+    }
+  });
+  els.cards.addEventListener("input", e => {
+    if (e.target.dataset.field !== "awardedUsd") return;
+    const card = e.target.closest(".card");
+    if (!card) return;
+    let usd = Number(e.target.value);
+    if (!Number.isFinite(usd) || usd < 0) usd = 0;
+    setItem(card.dataset.id, { awardedUsd: Math.floor(usd) });
+    updateStats();
+  });
+  els.ossWork.addEventListener("change", () => {
+    appState.hasOssWork = els.ossWork.checked;
+    saveState();
+    updateStats();
+  });
+
+  /* ============ 7. 导出 / 导入 / 重置 ============ */
+
+  function download(filename, content, mime) {
+    const blob = new Blob([content], { type: mime + ";charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function mdCell(s) { return String(s).replace(/\|/g, "\\|").replace(/\r?\n/g, "<br>"); }
+
+  els.exportMd.addEventListener("click", () => {
+    const s = computeStats();
+    const date = todayStr();
+    const lines = [];
+    lines.push("# 全球微资助雷达 · 战报 " + date);
+    lines.push("");
+    lines.push("> 一个人 + AI 的开源资助公开实验。已获批：" + formatMoney(s.awarded) + " / 北极星 " + formatMoney(GOAL));
+    lines.push("");
+    lines.push("## 里程碑");
+    lines.push("- M1 拿下第一笔（1–3 个月）：" + (s.approved >= 1 ? "已达成" : "未达成") + "（获批 " + s.approved + " 笔）");
+    lines.push("- M2 站稳 $5,000 + 有作品（6–12 个月）：" + (s.awarded >= M2_GOAL && appState.hasOssWork ? "已达成" : "未达成") + "（累计 " + formatMoney(s.awarded) + "；开源作品：" + (appState.hasOssWork ? "有" : "无") + "）");
+    lines.push("- M3 $500,000 北极星（3–5 年）：" + (s.awarded >= GOAL ? "已达成" : "未达成"));
+    lines.push("");
+    lines.push("## 申请漏斗");
+    lines.push("- 入口（去重后）：" + GRANTS.length);
+    lines.push("- 准备中：" + s.preparing + " · 已提交待回复：" + s.submitted + " · 已收到结果：" + s.replied + " · 被拒：" + s.rejected + " · 获批：" + s.approved);
+    lines.push("- 回复率：" + (s.everSubmitted ? Math.round((s.replied / s.everSubmitted) * 100) + "%" : "—"));
+    lines.push("");
+    lines.push("## 明细");
+    lines.push("| 机构 | 梯队 | 状态 | 获批 USD | 提交日期 | 额度 | 周期 | AI 政策 | 记录 / 拒信复盘 | 最近核实 |");
+    lines.push("|---|---|---|---|---|---|---|---|---|---|");
+    for (const g of GRANTS) {
+      const st = getItem(g.id);
+      lines.push("| " + [g.name, TIER_LABEL[g.tier], STATUS_LABEL[st.status], st.awardedUsd, st.submittedDate || "—", g.amount, g.cycle, g.aiPolicy, st.log || "—", g.lastVerified].map(mdCell).join(" | ") + " |");
+    }
+    lines.push("");
+    lines.push("---");
+    lines.push("信息以各机构官网为准。NLnet（含 NGI Zero）提案须本人撰写并披露 GenAI 使用。数据核实于 " + VERIFIED_DATE + "。");
+    download("微资助战报-" + date + ".md", lines.join("\n"), "text/markdown");
+  });
+
+  els.exportJson.addEventListener("click", () => {
+    const payload = { version: 2, exportedAt: new Date().toISOString(), hasOssWork: appState.hasOssWork, items: appState.items };
+    download("微资助雷达备份-" + todayStr() + ".json", JSON.stringify(payload, null, 2), "application/json");
+  });
+
+  els.importJson.addEventListener("click", () => els.importFile.click());
+  els.importFile.addEventListener("change", () => {
+    const file = els.importFile.files && els.importFile.files[0];
+    els.importFile.value = "";
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (error) {
-        console.warn("保存本地状态失败。", error);
-      }
-    }
-
-    function getState(id) {
-      const raw = appState && appState[id];
-      const status =
-        raw && Object.prototype.hasOwnProperty.call(STATUS_LABEL, raw.status)
-          ? raw.status
-          : "not_started";
-
-      const amountNumber = Number(raw && raw.amountUSD);
-      const amountUSD = Number.isFinite(amountNumber) && amountNumber >= 0 ? amountNumber : 0;
-
-      return { status, amountUSD };
-    }
-
-    function setState(id, patch) {
-      appState[id] = Object.assign({}, getState(id), patch);
-      saveState();
-    }
-
-    function escapeHtml(value) {
-      return String(value == null ? "" : value).replace(/[&<>"']/g, function (char) {
-        return {
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;"
-        }[char];
-      });
-    }
-
-    function escapeMarkdown(value) {
-      return String(value == null ? "" : value)
-        .replace(/\|/g, "\\|")
-        .replace(/\r?\n/g, " ");
-    }
-
-    function yesNo(value, yesText, noText, unknownText) {
-      if (value === true) return yesText || "是";
-      if (value === false) return noText || "否";
-      return unknownText || "以官网为准";
-    }
-
-    function boolCell(value) {
-      if (value === true) return "是";
-      if (value === false) return "否";
-      return "以官网为准";
-    }
-
-    function formatMoney(value) {
-      const number = Number(value) || 0;
-      return new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-        maximumFractionDigits: 2
-      }).format(number);
-    }
-
-    function formatPercent(value) {
-      return value.toFixed(1).replace(/\.0$/, "") + "%";
-    }
-
-    function getAwardedTotal() {
-      return GRANTS.reduce(function (sum, grant) {
-        const state = getState(grant.id);
-        return sum + (state.status === "approved" ? state.amountUSD : 0);
-      }, 0);
-    }
-
-    /* =========================================================
-       3. 渲染
-       ========================================================= */
-
-    function tag(text, kind) {
-      return '<span class="tag ' + (kind || "neutral") + '">' + escapeHtml(text) + "</span>";
-    }
-
-    function tagKind(value) {
-      if (value === true) return "good";
-      if (value === null) return "warn";
-      return "neutral";
-    }
-
-    function renderTags(grant) {
-      return [
-        tag(
-          yesNo(grant.individual, "个人可申", "仅机构", "个人资格以官网为准"),
-          tagKind(grant.individual)
-        ),
-        tag(
-          yesNo(grant.noCompany, "无需公司", "需公司", "公司要求以官网为准"),
-          tagKind(grant.noCompany)
-        ),
-        tag(grant.micro === true ? "微资助" : "非微资助", grant.micro === true ? "good" : "neutral"),
-        tag(
-          yesNo(grant.openSource, "开源", "不限开源", "开源要求以官网为准"),
-          tagKind(grant.openSource)
-        ),
-        tag(
-          yesNo(grant.earlyIdea, "早期想法可申", "需已有项目", "早期阶段以官网为准"),
-          tagKind(grant.earlyIdea)
-        )
-      ].join("");
-    }
-
-    function renderCard(grant) {
-      const state = getState(grant.id);
-      const amountValue = state.amountUSD > 0 ? state.amountUSD : "";
-
-      const statusOptions = STATUS_OPTIONS.map(function (option) {
-        return (
-          '<option value="' +
-          option.value +
-          '"' +
-          (option.value === state.status ? " selected" : "") +
-          ">" +
-          option.label +
-          "</option>"
-        );
-      }).join("");
-
-      return (
-        '<article class="card" data-id="' +
-        escapeHtml(grant.id) +
-        '" data-status="' +
-        escapeHtml(state.status) +
-        '">' +
-          '<div class="card-top">' +
-            "<div>" +
-              '<div class="kicker">' + escapeHtml(grant.type) + "</div>" +
-              "<h3>" + escapeHtml(grant.name) + "</h3>" +
-              '<div class="amount">' + escapeHtml(grant.amount) + "</div>" +
-            "</div>" +
-            '<span class="status-badge" data-status="' +
-              escapeHtml(state.status) +
-              '">' +
-              escapeHtml(STATUS_LABEL[state.status]) +
-            "</span>" +
-          "</div>" +
-          '<div class="tags">' + renderTags(grant) + "</div>" +
-          '<dl class="facts">' +
-            "<div>" +
-              "<dt>周期</dt>" +
-              "<dd>" + escapeHtml(grant.cycle) + "</dd>" +
-            "</div>" +
-            "<div>" +
-              "<dt>类型</dt>" +
-              "<dd>" + escapeHtml(grant.type) + "</dd>" +
-            "</div>" +
-            '<div class="full">' +
-              "<dt>AI 政策</dt>" +
-              "<dd>" + escapeHtml(grant.aiPolicy) + "</dd>" +
-            "</div>" +
-            '<div class="full">' +
-              "<dt>备注</dt>" +
-              '<dd class="notes">' + escapeHtml(grant.notes) + "</dd>" +
-            "</div>" +
-          "</dl>" +
-          '<div class="my-box">' +
-            "<label>" +
-              '<span class="field-label">我的申请状态</span>' +
-              '<select class="my-select status-select" data-id="' +
-                escapeHtml(grant.id) +
-                '" aria-label="' +
-                escapeHtml(grant.name) +
-                ' 的申请状态">' +
-                statusOptions +
-              "</select>" +
-            "</label>" +
-            "<label>" +
-              '<span class="field-label">获批金额 / USD</span>' +
-              '<input class="amount-input" data-id="' +
-                escapeHtml(grant.id) +
-                '" type="number" min="0" step="1" inputmode="decimal" placeholder="如 10000" value="' +
-                escapeHtml(amountValue) +
-                '" aria-label="' +
-                escapeHtml(grant.name) +
-                ' 获批金额美元" />' +
-            "</label>" +
-          "</div>" +
-          '<div class="card-foot">' +
-            '<a href="' +
-              escapeHtml(grant.url) +
-              '" target="_blank" rel="noopener noreferrer">官网 / 申请页 ↗</a>' +
-            '<span class="tiny">以官网为准</span>' +
-          "</div>" +
-        "</article>"
-      );
-    }
-
-    function getFilteredGrants() {
-      const query = els.searchInput.value.trim().toLowerCase();
-      const statusFilter = els.statusFilter.value;
-
-      return GRANTS.filter(function (grant) {
-        if (activeFilters.has("individual") && grant.individual !== true) return false;
-        if (activeFilters.has("noCompany") && grant.noCompany !== true) return false;
-        if (activeFilters.has("micro") && grant.micro !== true) return false;
-        if (activeFilters.has("openSource") && grant.openSource !== true) return false;
-        if (activeFilters.has("earlyIdea") && grant.earlyIdea !== true) return false;
-
-        const state = getState(grant.id);
-        if (statusFilter !== "all" && state.status !== statusFilter) return false;
-
-        if (query) {
-          const haystack = [
-            grant.name,
-            grant.amount,
-            grant.type,
-            grant.cycle,
-            grant.aiPolicy,
-            grant.notes
-          ]
-            .join(" ")
-            .toLowerCase();
-
-          if (!haystack.includes(query)) return false;
+        const parsed = JSON.parse(String(reader.result));
+        let next;
+        if (parsed && parsed.version === 2 && parsed.items && typeof parsed.items === "object") {
+          const items = {};
+          for (const [id, item] of Object.entries(parsed.items)) {
+            if (ID_SET.has(id)) items[id] = sanitizeItem(item);
+          }
+          next = { version: 2, hasOssWork: !!parsed.hasOssWork, items };
+        } else if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          next = migrateV1(parsed);
+        } else {
+          throw new Error("格式不正确");
         }
-
-        return true;
-      });
-    }
-
-    function renderCards() {
-      const filtered = getFilteredGrants();
-      const total = GRANTS.length;
-
-      els.resultCount.textContent = "显示 " + filtered.length + " / " + total + " 个入口";
-
-      if (filtered.length === 0) {
-        els.cards.innerHTML = "";
-        els.emptyState.hidden = false;
-        return;
-      }
-
-      els.emptyState.hidden = true;
-      els.cards.innerHTML = filtered.map(renderCard).join("");
-    }
-
-    function renderStats() {
-      const counts = {
-        not_started: 0,
-        preparing: 0,
-        submitted: 0,
-        rejected: 0,
-        approved: 0
-      };
-
-      GRANTS.forEach(function (grant) {
-        counts[getState(grant.id).status] += 1;
-      });
-
-      els.statTotal.textContent = String(GRANTS.length);
-      els.statPreparing.textContent = String(counts.preparing);
-      els.statSubmitted.textContent = String(counts.submitted + counts.rejected + counts.approved);
-      els.statApproved.textContent = String(counts.approved);
-    }
-
-    function renderProgress() {
-      const awarded = getAwardedTotal();
-      const percent = Math.min(100, (awarded / GOAL) * 100);
-
-      els.progressFill.style.width = percent + "%";
-      els.progressPercent.textContent = formatPercent(percent);
-      els.awardedText.textContent = formatMoney(awarded);
-      els.progressTrack.setAttribute("aria-valuenow", String(awarded));
-    }
-
-    function renderAll() {
-      renderStats();
-      renderProgress();
-      renderCards();
-    }
-
-    /* =========================================================
-       4. 导出 Markdown
-       ========================================================= */
-
-    function buildMarkdown() {
-      const awarded = getAwardedTotal();
-      const percent = Math.min(100, (awarded / GOAL) * 100);
-      const counts = {
-        not_started: 0,
-        preparing: 0,
-        submitted: 0,
-        rejected: 0,
-        approved: 0
-      };
-
-      GRANTS.forEach(function (grant) {
-        counts[getState(grant.id).status] += 1;
-      });
-
-      const lines = [];
-      lines.push("# 全球微资助雷达 · 50万美元战报");
-      lines.push("");
-      lines.push("> 导出时间：" + new Date().toLocaleString("zh-CN"));
-      lines.push("> 目标：$500,000 USD");
-      lines.push("> 已获批：" + formatMoney(awarded));
-      lines.push("> 当前进度：" + formatPercent(percent));
-      lines.push("");
-      lines.push("## 状态汇总");
-      lines.push("");
-      lines.push("| 状态 | 数量 |");
-      lines.push("|---|---:|");
-      lines.push("| 未开始 | " + counts.not_started + " |");
-      lines.push("| 准备中 | " + counts.preparing + " |");
-      lines.push("| 已提交 | " + counts.submitted + " |");
-      lines.push("| 被拒 | " + counts.rejected + " |");
-      lines.push("| 获批 | " + counts.approved + " |");
-      lines.push("");
-      lines.push("## 资助入口");
-      lines.push("");
-      lines.push("| 机构 | 额度 | 个人可申 | 无需公司 | 微资助 | 开源 | 早期想法 | 类型 | 周期 | AI政策 | 我的状态 | 获批金额USD | 官网 | 备注 |");
-      lines.push("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
-
-      GRANTS.forEach(function (grant) {
-        const state = getState(grant.id);
-        const cells = [
-          grant.name,
-          grant.amount,
-          boolCell(grant.individual),
-          boolCell(grant.noCompany),
-          boolCell(grant.micro),
-          boolCell(grant.openSource),
-          boolCell(grant.earlyIdea),
-          grant.type,
-          grant.cycle,
-          grant.aiPolicy,
-          STATUS_LABEL[state.status],
-          state.status === "approved" ? formatMoney(state.amountUSD) : "$0",
-          grant.url,
-          grant.notes
-        ];
-
-        lines.push("| " + cells.map(escapeMarkdown).join(" | ") + " |");
-      });
-
-      lines.push("");
-      lines.push("---");
-      lines.push("");
-      lines.push("说明：数据仅供信息整理，不构成申请建议。额度、资格、周期和 AI 政策均以各机构官网为准。");
-      lines.push("");
-      return lines.join("\n");
-    }
-
-    function exportMarkdown() {
-      const markdown = buildMarkdown();
-      const blob = new Blob([markdown], { type: "text/markdown;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const anchor = document.createElement("a");
-      const datePart = new Date().toISOString().slice(0, 10);
-
-      anchor.href = url;
-      anchor.download = "50万美元战报-" + datePart + ".md";
-      document.body.appendChild(anchor);
-      anchor.click();
-      anchor.remove();
-
-      setTimeout(function () {
-        URL.revokeObjectURL(url);
-      }, 1000);
-    }
-
-    /* =========================================================
-       5. 事件
-       ========================================================= */
-
-    els.searchInput.addEventListener("input", renderCards);
-
-    els.statusFilter.addEventListener("change", renderCards);
-
-    els.filterRow.addEventListener("click", function (event) {
-      const button = event.target.closest("[data-filter]");
-      if (!button) return;
-
-      const filter = button.getAttribute("data-filter");
-
-      if (activeFilters.has(filter)) {
-        activeFilters.delete(filter);
-        button.classList.remove("active");
-      } else {
-        activeFilters.add(filter);
-        button.classList.add("active");
-      }
-
-      renderCards();
-    });
-
-    els.resetFilters.addEventListener("click", function () {
-      activeFilters.clear();
-      els.filterRow.querySelectorAll(".filter-btn").forEach(function (button) {
-        button.classList.remove("active");
-      });
-      els.searchInput.value = "";
-      els.statusFilter.value = "all";
-      renderCards();
-    });
-
-    els.cards.addEventListener("change", function (event) {
-      if (!event.target.matches(".status-select")) return;
-
-      const id = event.target.getAttribute("data-id");
-      const status = event.target.value;
-
-      setState(id, { status: status });
-      renderAll();
-    });
-
-    els.cards.addEventListener("input", function (event) {
-      if (!event.target.matches(".amount-input")) return;
-
-      const id = event.target.getAttribute("data-id");
-      const value = parseFloat(event.target.value);
-      const amountUSD = Number.isFinite(value) && value >= 0 ? value : 0;
-
-      setState(id, { amountUSD: amountUSD });
-      renderProgress();
-    });
-
-    els.exportMd.addEventListener("click", exportMarkdown);
-
-    els.resetData.addEventListener("click", function () {
-      const ok = window.confirm(
-        "确定恢复初始状态吗？会清空你在浏览器里保存的申请状态和金额，并把 NLnet 重置为“已提交”。"
-      );
-
-      if (!ok) return;
-
-      appState = clone(DEFAULT_STATE);
-      saveState();
-      renderAll();
-    });
-
-    /* =========================================================
-       6. 初始化
-       ========================================================= */
-
-    (function init() {
-      if (!storageAvailable()) {
-        els.storageHint.textContent = "浏览器禁用了本地存储，刷新后状态会丢失";
-      }
-
-      if (!localStorage.getItem(STORAGE_KEY)) {
+        if (!confirm("导入将覆盖当前浏览器里的全部申请状态，确定继续？")) return;
+        appState = next;
         saveState();
+        renderCards();
+        alert("导入完成。");
+      } catch (err) {
+        alert("导入失败：不是有效的备份文件（" + err.message + "）。");
       }
+    };
+    reader.readAsText(file, "utf-8");
+  });
 
-      renderAll();
-    })();
+  els.resetData.addEventListener("click", () => {
+    if (!confirm("确定恢复初始状态？当前所有申请状态、金额与记录将被清空（建议先备份 JSON）。")) return;
+    appState = clone(DEFAULT_STATE);
+    saveState();
+    renderCards();
+  });
+
+  /* ============ 8. 启动 ============ */
+
+  if (!storageAvailable()) {
+    els.storageHint.textContent = "当前浏览器禁用了本地存储，状态无法保存，请及时导出 JSON";
+  }
+  renderCards();
   </script>
 </body>
 </html>
